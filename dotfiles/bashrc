@@ -1,0 +1,20 @@
+[[ -s ~/bin/dotfiles/bash/secret ]] && source ~/bin/dotfiles/bash/secret
+. ~/bin/dotfiles/bash/env
+. ~/bin/dotfiles/bash/config
+. ~/bin/dotfiles/bash/aliases
+if [[ $(uname) == 'Linux' ]]; then
+   . /etc/bash_completion
+   . /usr/lib/git-core/git-sh-prompt
+else
+   . $BREW_HOME/etc/profile.d/bash_completion.sh
+fi
+
+for f in ~/bin/dotfiles/bash/completions/*; do
+   . $f
+done
+
+# Must run after bash-completion above so fzf captures _comp_load and
+# plain-TAB ssh host completion (from ~/.ssh/config) keeps working.
+eval "$(fzf --bash)"
+
+

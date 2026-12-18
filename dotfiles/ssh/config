@@ -1,0 +1,67 @@
+# Added by OrbStack: 'orb' SSH host for Linux machines
+# This only works if it's at the top of ssh_config (before any Host blocks).
+# This won't be added again if you remove it.
+Include ~/.orbstack/ssh/config
+
+Host *
+    ServerAliveInterval 60
+    StrictHostKeyChecking no
+    IdentitiesOnly yes
+    UseKeychain yes
+    AddKeysToAgent yes
+    WarnWeakCrypto no
+
+Host *.compute-1.amazonaws.com
+    User ec2-user
+Host *.compute.amazonaws.com
+    User ec2-user
+
+Host anders-ec2
+    HostName ec2-46-137-135-183.eu-west-1.compute.amazonaws.com
+    User ec2-user
+    IdentityFile ~/.ssh/anders-ec2.pem
+
+Host bitbucket.com
+    User git
+    IdentityFile ~/.ssh/id_rsa
+
+host i-* mi-*
+    ProxyCommand sh -c "aws ssm start-session --target %h --document-name AWS-StartSSHSession --profile cdk-qa3 --parameters 'portNumber=%p'"
+
+Host vpn-buildkit-node
+    User ec2-user
+    #HostName docker-buildkit-vpn-node.internal.smrtapp.com
+    HostName docker-buildkit-vpn-node
+
+Host vpn-tailscale-nat-stockholm
+    User ec2-user
+    HostName stockholm-exit-node
+    IdentityFile ~/.ssh/johan-stockholm.pem
+
+Host vpn-tailscale-nat-ohio
+    User ec2-user
+    HostName ohio-exit-node
+    IdentityFile ~/.ssh/johan-ohio.pem
+
+Host couchdb-1?-prod5
+    CanonicalizeHostname yes
+    CanonicalDomains data.smrtdev.com
+
+Host couchdb-1?-prod5.data.smrtdev.com
+    User ec2-user
+
+Host couchdb-1?-qa3
+    CanonicalizeHostname yes
+    CanonicalDomains data.smrtdev.com
+
+Host couchdb-1?-qa3.data.smrtdev.com
+    User ec2-user
+
+Host bubblepay-prod
+    User ec2-user
+Host bubblepay-uat
+    User ec2-user
+Host bubblepay-dev
+    User ec2-user
+Host buildnode-amd64
+    User ec2-user

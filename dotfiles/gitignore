@@ -1,0 +1,7 @@
+.DS_Store
+.vscode/
+.env
+.terraform/
+.DS_Store
+*.swp
+*.gz

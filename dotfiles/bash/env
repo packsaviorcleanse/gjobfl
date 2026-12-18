@@ -1,0 +1,114 @@
+export BASH_SILENCE_DEPRECATION_WARNING=1
+export BREW_HOME=/opt/homebrew
+export PATH=$HOME/bin:$BREW_HOME/bin:$PATH:$BREW_HOME/sbin
+
+if [ -d "$BREW_HOME/opt/ruby/bin" ]; then
+  export PATH=$BREW_HOME/opt/ruby/bin:$PATH
+  export PATH=`gem environment gemdir`/bin:$PATH
+fi
+
+export JAVA_HOME=$(/usr/libexec/java_home)
+
+export EDITOR="$HOME/bin/v -f"
+
+export CLICOLOR=1
+
+export UDS_HOME=~/tmp
+
+export PGDATA=$BREW_HOME/var/postgres
+
+export NODE_PATH=$BREW_HOME/lib/node:$BREW_HOME/g/lib/node_modules
+export NODE_ENV=development
+export PATH=./node_modules/.bin:$BREW_HOME/share/npm/bin:$PATH
+
+
+export HISTIGNORE="&:[a-z]:[a-z][a-z]:[a-z][a-z][a-z]"
+
+export SHOWOFF_EVAL_RUBY=1
+
+# Rubinius
+export RBXOPT='-X19'
+
+
+export PATH=~/.local/bin:./bin:$PATH
+
+# Ruby performance patches
+export RUBY_GC_HEAP_INIT_SLOTS=1000000
+export RUBY_HEAP_SLOTS_INCREMENT=1000000
+export RUBY_HEAP_SLOTS_GROWTH_FACTOR=1
+export RUBY_GC_MALLOC_LIMIT=1000000000
+export RUBY_HEAP_FREE_MIN=500000
+
+# Git prompt config
+export GIT_PS1_SHOWDIRTYSTATE=true
+export GIT_PS1_SHOWUNTRACKEDFILES=true
+export GIT_PS1_SHOWUPSTREAM="auto"
+# export GIT_PS1_SHOWSTASHSTATE=true
+
+# MAVEN
+# export M2_HOME=`brew --prefix maven`/libexec
+
+# Postgres psql
+export HISTFILESIZE=999
+export HISTSIZE=999
+export PAGER=less
+
+
+
+# Locale settings for aws command
+# http://docs.aws.amazon.com/cli/latest/tutorial/getting_started.html
+export LANG="en_US.UTF-8"
+export LC_COLLATE="en_US.UTF-8"
+export LC_CTYPE="en_US.UTF-8"
+export LC_MESSAGES="en_US.UTF-8"
+export LC_MONETARY="en_US.UTF-8"
+export LC_NUMERIC="en_US.UTF-8"
+export LC_TIME="en_US.UTF-8"
+export LC_ALL=
+
+export PATH=$PATH:$HOME/Projects/aws-utils
+export PATH=$PATH:$HOME/Projects/docker-utils
+
+# node debug object print depth
+export DEBUG_DEPTH=9
+
+# fzf
+[ -f ~/.fzf.bash ] && source ~/.fzf.bash
+export FZF_DEFAULT_COMMAND='ag --nocolor -g ""'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_DEFAULT_OPTS='
+--color fg:242,bg:236,hl:65,fg+:15,bg+:239,hl+:108
+--color info:108,prompt:109,spinner:108,pointer:168,marker:168
+'
+export GOROOT=$BREW_HOME/opt/go/libexec
+export GOBIN=$HOME/go/bin
+export PATH=$GOBIN:$GOROOT/bin:$PATH
+export GOPRIVATE=github.com/ingka-group-digital
+
+export PATH=$PATH:$HOME/.cargo/bin
+
+eval "$(direnv hook bash)"
+
+export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.1)"
+
+# Remove 2.7 deprecation warnings
+export RUBYOPT='-W:no-deprecated -W:no-experimental'
+
+export GREP_OPTIONS=--color
+
+. ~/.smrtrc
+pyenv activate smrt
+
+export PATH="$PATH:/opt/homebrew/Cellar/php@8.4/8.4.15/bin"
+export PATH="$PATH:/opt/homebrew/opt/php@8.4/sbin"
+mine=$HOME/projects/smrt-system/mine
+export PATH="$PATH:$mine/bin:$mine/infrastructure/scripts/couchdb:$mine/infrastructure/scripts/elastic"
+
+# fzf init moved to end of ~/bin/dotfiles/bashrc so it loads AFTER
+# bash-completion — otherwise fzf can't capture _comp_load and plain-TAB
+# ssh host completion silently breaks.
+
+export AIDER_EDITOR=v
+
+eval "$(mise activate bash)"

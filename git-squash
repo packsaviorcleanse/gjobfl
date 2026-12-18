@@ -1,0 +1,44 @@
+#!/bin/bash
+#
+# git-squash in PATH
+# Squash branch into current branch
+# Usage: git squash $branch
+
+set -o errexit
+
+branch=${1?'branch is required'}
+
+current_branch=$(git rev-parse --abbrev-ref HEAD)
+start_head=$(git rev-parse HEAD)
+temp_branch='temp-squash-branch'
+temp_main='temp-main-branch'
+
+# The intermediate checkouts are noise for the gonevox post-checkout hook;
+# run post-switch once at the end for the real before/after instead.
+export GONEVOX_SKIP_POST_SWITCH=1
+
+cleanup() {
+    git branch --quiet -D $temp_branch || true
+    git branch --quiet -D $temp_main || true
+}
+trap cleanup EXIT
+
+git fetch --quiet origin main:${temp_main}
+git checkout --quiet -b $temp_branch $branch
+git rebase --quiet ${temp_main}
+commit_log=$(git log --reverse --pretty=format:"* %s (%h)" "main..")
+# Soft reset keeps the index at the rebased branch tip, so the commit holds
+# exactly the branch's changes and never picks up untracked files.
+git reset --quiet --soft ${temp_main}
+message="$branch squashed
+
+$commit_log
+"
+git commit --quiet -m "$message"
+git checkout --quiet $current_branch
+git cherry-pick --quiet $temp_branch
+
+root=$(git rev-parse --show-toplevel)
+if [ -x "$root/bin/gonevox" ]; then
+    SKIP_LOGIN=yes "$root/bin/gonevox" post-switch --no-migrate "$start_head" HEAD || true
+fi
